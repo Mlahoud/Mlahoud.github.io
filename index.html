@@ -1,20 +1,350 @@
----
-layout: default
----
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marcel Lahoud | Robotics researcher</title>
+  <meta name="description" content="Marcel Lahoud is a postdoctoral researcher at the Industrial Robotics Facility of the Istituto Italiano di Tecnologia (IIT), working on robot control and deep learning for dynamic modelling.">
+  <link rel="canonical" href="https://mlahoud.github.io/">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#EEF1F4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121820" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 
-<div class="home">
+  <!-- Social previews -->
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Marcel Lahoud | Robotics researcher">
+  <meta property="og:description" content="Robot control and deep learning for dynamic modelling at the Istituto Italiano di Tecnologia.">
+  <meta property="og:url" content="https://mlahoud.github.io/">
+  <meta name="twitter:card" content="summary">
 
-  <h1>Posts</h1>
+  <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
 
-  <ul class="posts">
-    {% for post in site.posts %}
-      <li>
-        <span class="post-date">{{ post.date | date: "%b %-d, %Y" }}</span>
-        <a class="post-link" href="{{ post.url | prepend: site.baseurl }}">{{ post.title }}</a>
-      </li>
-    {% endfor %}
-  </ul>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Marcel Gabriel Lahoud",
+    "jobTitle": "Postdoctoral Researcher",
+    "worksFor": { "@type": "Organization", "name": "Istituto Italiano di Tecnologia" },
+    "alumniOf": [
+      { "@type": "CollegeOrUniversity", "name": "Università di Genova" },
+      { "@type": "CollegeOrUniversity", "name": "École Centrale de Nantes" },
+      { "@type": "CollegeOrUniversity", "name": "Universidad Central de Venezuela" }
+    ],
+    "url": "https://mlahoud.github.io/",
+    "sameAs": [
+      "https://github.com/mlahoud",
+      "https://www.iit.it/people-details/-/people/marcel-lahoud"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <p class="rss-subscribe">subscribe <a href="{{ "/feed.xml" | prepend: site.baseurl }}">via RSS</a></p>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="wordmark" href="#top">Marcel Lahoud</a>
+      <nav aria-label="Sections">
+        <ul>
+          <li><a href="#research">Research</a></li>
+          <li><a href="#publications">Publications</a></li>
+          <li><a href="#background">Background</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
-</div>
+  <main id="main">
+    <!-- ============ Intro ============ -->
+    <section class="hero wrap" id="top">
+      <div class="hero-text">
+        <h1>Marcel Lahoud</h1>
+        <p class="role">Robotics researcher, Istituto Italiano di Tecnologia</p>
+        <p class="lede">I’m a postdoctoral researcher at the Industrial Robotics Facility of IIT in Genoa. I work on how robots model their own dynamics, combining physics with deep learning so manipulators move more precisely, including industrial arms whose controllers can’t be opened up.</p>
+        <ul class="links">
+          <li><a href="mailto:marcel.lahoud@iit.it">Email</a></li>
+          <li><a href="https://github.com/mlahoud">GitHub</a></li>
+          <li><a href="https://www.iit.it/people-details/-/people/marcel-lahoud">IIT profile</a></li>
+          <!-- Add more when ready, e.g.
+          <li><a href="https://scholar.google.com/citations?user=XXXX">Google Scholar</a></li>
+          <li><a href="https://orcid.org/0000-0000-0000-0000">ORCID</a></li>
+          <li><a href="https://www.linkedin.com/in/XXXX">LinkedIn</a></li>
+          -->
+        </ul>
+      </div>
+
+      <figure class="arm">
+        <svg id="arm" viewBox="0 50 420 320" role="img" aria-labelledby="arm-title arm-desc">
+          <title id="arm-title">Kinematic diagram of a three-joint robot arm</title>
+          <desc id="arm-desc">A planar arm with three revolute joints and a gripper. It follows the pointer using inverse kinematics.</desc>
+
+          <!-- ground with hatching -->
+          <g class="ground">
+            <line x1="40" y1="340" x2="380" y2="340"/>
+            <path d="M48 340 l-10 14 M68 340 l-10 14 M88 340 l-10 14 M108 340 l-10 14 M128 340 l-10 14 M148 340 l-10 14 M168 340 l-10 14 M188 340 l-10 14 M208 340 l-10 14 M228 340 l-10 14 M248 340 l-10 14 M268 340 l-10 14 M288 340 l-10 14 M308 340 l-10 14 M328 340 l-10 14 M348 340 l-10 14 M368 340 l-10 14"/>
+          </g>
+          <path class="pedestal" d="M114 340 L126 312 L154 312 L166 340 Z"/>
+
+          <!-- base frame and q1 reference -->
+          <g class="frame" transform="translate(140 310)">
+            <line class="ref" x1="0" y1="0" x2="120" y2="0"/>
+            <text x="126" y="5">x₀</text>
+          </g>
+          <path id="arc-q1" class="arc" d=""/>
+          <text id="label-q1" class="angle-label">q₁</text>
+
+          <!-- IK target -->
+          <g id="target" class="target" opacity="0">
+            <circle r="9"/>
+            <path d="M-15 0 h8 M7 0 h8 M0 -15 v8 M0 7 v8"/>
+          </g>
+
+          <!-- arm -->
+          <g id="j1" transform="translate(140 310)">
+            <line class="link" x1="0" y1="0" x2="130" y2="0"/>
+            <g id="j2" transform="translate(130 0)">
+              <line class="link" x1="0" y1="0" x2="110" y2="0"/>
+              <g id="j3" transform="translate(110 0)">
+                <line class="link thin" x1="0" y1="0" x2="34" y2="0"/>
+                <path class="gripper" d="M34 -13 V13 M34 -13 h16 M34 13 h16"/>
+                <circle class="joint" r="7"/>
+              </g>
+              <circle class="joint" r="8"/>
+            </g>
+            <circle class="joint" r="9"/>
+          </g>
+        </svg>
+        <figcaption>
+          <span class="hint"><span class="hint-pointer">Move your pointer over the drawing to drive the arm.</span><span class="hint-touch">Tap the drawing to move the arm.</span></span>
+          <span class="readout" id="readout" aria-hidden="true"></span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- ============ Research ============ -->
+    <section class="section wrap" id="research" aria-labelledby="research-h">
+      <h2 id="research-h">Research</h2>
+      <div class="body">
+        <p>Much of my work comes back to one equation, the rigid-body dynamics of a manipulator:</p>
+        <p class="equation">
+          <math display="block">
+            <mi mathvariant="normal">τ</mi><mo>=</mo>
+            <mi mathvariant="normal">M</mi><mo>(</mo><mi mathvariant="normal">q</mi><mo>)</mo><mover><mi mathvariant="normal">q</mi><mo>¨</mo></mover>
+            <mo>+</mo>
+            <mi mathvariant="normal">C</mi><mo>(</mo><mi mathvariant="normal">q</mi><mo>,</mo><mover><mi mathvariant="normal">q</mi><mo>˙</mo></mover><mo>)</mo><mover><mi mathvariant="normal">q</mi><mo>˙</mo></mover>
+            <mo>+</mo>
+            <mi mathvariant="normal">g</mi><mo>(</mo><mi mathvariant="normal">q</mi><mo>)</mo>
+            <mo>+</mo>
+            <msub><mi mathvariant="normal">τ</mi><mi mathvariant="normal">f</mi></msub><mo>(</mo><mover><mi mathvariant="normal">q</mi><mo>˙</mo></mover><mo>)</mo>
+          </math>
+        </p>
+        <p>Inertia, Coriolis effects, gravity and friction. Each term is hard to identify on a real robot, and friction is rarely in any datasheet. When the model is right, a controller can track a path precisely instead of approximately.</p>
+
+        <div class="themes">
+          <article>
+            <h3>Learning dynamics with the physics built in</h3>
+            <p>I use Deep Lagrangian Networks, neural models that keep the structure of the equation above, to identify robot dynamics from data. I’ve applied them to parallel kinematic manipulators, where a sparsity bias on the learned mass matrix improves identification, and to the non-symmetrical Coulomb friction that standard models miss. A related line of work adds learned models to industrial robots with closed control architectures. With collaborators from several institutions, I also helped publish a complete, physically consistent set of dynamic parameters for the Universal Robots UR5e and UR10e.</p>
+          </article>
+          <article>
+            <h3>Robots that handle fabric</h3>
+            <p>My PhD contributed to <a href="https://cordis.europa.eu/project/id/869855">SoftManBot</a>, an EU Horizon 2020 project on dexterous robotic handling of soft materials for industry. I developed vision-based path planning for layering fabric and parts of an autonomous robotic sewing system. Before that, I was part of the team that built a flexible assembly system for the World Robot Summit 2020 Assembly Challenge.</p>
+          </article>
+          <article>
+            <h3>Robotics for cultural heritage</h3>
+            <p>Archaeological artifacts need to be positioned precisely and gently for 3D scanning. I’ve applied DeLaN-based control to artifact scanning, and worked on automatically estimating an artifact’s position and orientation.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Publications ============ -->
+    <section class="section wrap" id="publications" aria-labelledby="pubs-h">
+      <h2 id="pubs-h">Publications</h2>
+      <div class="body">
+        <div class="filter" role="group" aria-label="Filter publications">
+          <button type="button" data-filter="all" aria-pressed="true">All <span class="count">12</span></button>
+          <button type="button" data-filter="first" aria-pressed="false">First author <span class="count">8</span></button>
+        </div>
+
+        <!-- To add a paper: copy an <li>, add data-first if you are first author. -->
+        <div class="years">
+          <section class="year" aria-label="2026">
+            <h3>2026</h3>
+            <ol>
+              <li>
+                <a class="title" href="https://doi.org/10.1109/ACCESS.2026.3726682">A Complete Set of Physically Consistent Dynamics Parameters for the Universal Robots UR5e and UR10e</a>
+                <span class="authors">D. Gnad, H. Gattringer, A. Müller, <b>M. Lahoud</b>, F. Cannella, R. Di Leva, M. Carricato, J. Wenninger</span>
+                <span class="venue">IEEE Access</span>
+              </li>
+            </ol>
+          </section>
+
+          <section class="year" aria-label="2025">
+            <h3>2025</h3>
+            <ol>
+              <li data-first>
+                <a class="title" href="https://doi.org/10.1109/ICRA55743.2025.11128257">Inducing Matrix Sparsity Bias for Improved Dynamic Identification of Parallel Kinematic Manipulators using Deep Learning</a>
+                <span class="authors"><b>M. Lahoud</b>, D. Gnad, G. Marchello, M. D’Imperio, A. Müller, F. Cannella</span>
+                <span class="venue">IEEE International Conference on Robotics and Automation (ICRA), pp. 634–640</span>
+                <a class="extra" href="https://zenodo.org/records/19852572">Open-access copy on Zenodo</a>
+              </li>
+              <li data-first>
+                <a class="title" href="https://doi.org/10.1007/978-3-032-02106-9_9">Assessing the Feasibility of Deep Lagrangian Networks for Industrial-Level Control of a Parallel Kinematic Manipulator</a>
+                <span class="authors"><b>M. Lahoud</b>, D. Gnad, G. Marchello, F. Cannella, A. Müller</span>
+                <span class="venue">Mechanisms and Machine Science, vol. 190, pp. 72–80, Springer</span>
+              </li>
+              <li data-first>
+                <a class="title" href="https://doi.org/10.1115/DETC2025-168862">The Future of Soft Material Assembly: An Intelligent System for Autonomous Sewing Process in Industries</a>
+                <span class="authors"><b>M. Lahoud</b>, E. Fontana, M. Farajtabar, G. Marchello, H. Abidi, F. Nozad Heravi, L. Xu, M. Martini, M. D’Imperio, F. Cannella</span>
+                <span class="venue">ASME IDETC/CIE, vol. 5, V005T07A018</span>
+              </li>
+            </ol>
+          </section>
+
+          <section class="year" aria-label="2024">
+            <h3>2024</h3>
+            <ol>
+              <li data-first>
+                <a class="title" href="https://doi.org/10.1109/ICRA57147.2024.10610737">A Deep Learning Framework for Non-Symmetrical Coulomb Friction Identification of Robotic Manipulators</a>
+                <span class="authors"><b>M. Lahoud</b>, G. Marchello, M. D’Imperio, A. Müller, F. Cannella</span>
+                <span class="venue">IEEE International Conference on Robotics and Automation (ICRA), pp. 10510–10516</span>
+              </li>
+              <li data-first>
+                <a class="title" href="https://doi.org/10.1007/978-3-031-76428-8_68">Precision Robotics for Artifact Scanning: Leveraging a DeLaN-Based Control Approach for Archaeological Preservation</a>
+                <span class="authors"><b>M. Lahoud</b>, R. Giovanelli, A. Traviglia, G. Marchello</span>
+                <span class="venue">European Robotics Forum, Springer Proceedings in Advanced Robotics, vol. 33, pp. 368–372</span>
+              </li>
+              <li data-first>
+                <a class="title" href="https://doi.org/10.1007/978-3-031-76424-0_6">Vision-Based Path Planning for Autonomous Robotic Fabric Layering with a Sewing Machine</a>
+                <span class="authors"><b>M. Lahoud</b>, G. Marchello, E. Fontana, A. Meddahi, K. Baizid, F. Nozad Heravi, H. Abidi, M. D’Imperio, F. Cannella</span>
+                <span class="venue">Springer Proceedings in Advanced Robotics, vol. 32, pp. 31–36</span>
+              </li>
+              <li data-first>
+                <a class="title" href="https://doi.org/10.15203/99106-150-2">Optimizing Performance of Robots with Closed Control Architecture: Deep Learning-Enhanced Model-Based Control</a>
+                <span class="authors"><b>M. Lahoud</b>, A. Müller, G. Marchello, M. D’Imperio, F. Cannella</span>
+                <span class="venue">Austrian Symposium on AI, Robotics, and Vision, p. 399</span>
+              </li>
+              <li>
+                <a class="title" href="https://doi.org/10.1109/MESA61532.2024.10704902">AAPOE: Automated Artifacts Position and Orientation Estimation in Cultural Heritage</a>
+                <span class="authors">J. Ahmad, S. Frascella, F. Dassiè, <b>M. G. Lahoud</b>, G. Marchello, F. Cannella, A. Traviglia</span>
+                <span class="venue">International Conference on Mechatronic, Embedded Systems and Applications (MESA)</span>
+              </li>
+            </ol>
+          </section>
+
+          <section class="year" aria-label="2023">
+            <h3>2023</h3>
+            <ol>
+              <li>
+                <a class="title" href="https://doi.org/10.20965/jrm.2023.p0051">Development of a Flexible Assembly System for the World Robot Summit 2020 Assembly Challenge</a>
+                <span class="authors">L. Xu, F. Nozad Heravi, <b>M. G. Lahoud</b>, G. Marchello, M. D’Imperio, H. Abidi, M. Farajtabar, M. Martini, S. Cocuzza, M. Scaccia, F. Cannella</span>
+                <span class="venue">Journal of Robotics and Mechatronics, 35(1), pp. 51–64</span>
+              </li>
+              <li>
+                <a class="title" href="https://doi.org/10.1007/978-3-031-38857-6_11">Wrinkle-Free Sewing with Robotics: The Future of Soft Material Manufacturing</a>
+                <span class="authors">E. Fontana, M. Farajtabar, G. Marchello, <b>M. Lahoud</b>, H. Abidi, A. Meddahi, K. Baizid, M. D’Imperio, F. Cannella</span>
+                <span class="venue">Living Machines 2023, Lecture Notes in Computer Science, vol. 14157, pp. 142–155</span>
+              </li>
+            </ol>
+          </section>
+
+          <section class="year" aria-label="2021">
+            <h3>2021</h3>
+            <ol>
+              <li data-first>
+                <a class="title" href="https://doi.org/10.1115/DETC2021-70994">Robotic Manipulation System for Multi-Layer Fabric Stitching</a>
+                <span class="authors"><b>M. Lahoud</b>, G. Marchello, H. Abidi, M. D’Imperio, F. Cannella</span>
+                <span class="venue">ASME IDETC/CIE, vol. 7</span>
+              </li>
+            </ol>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Background ============ -->
+    <section class="section wrap" id="background" aria-labelledby="bg-h">
+      <h2 id="bg-h">Background</h2>
+      <div class="body">
+        <ol class="timeline">
+          <li>
+            <span class="when">2025 to now</span>
+            <div>
+              <h3>Postdoctoral researcher</h3>
+              <p class="where">Industrial Robotics Facility, Istituto Italiano di Tecnologia, Genoa</p>
+            </div>
+          </li>
+          <li>
+            <span class="when">2021 to 2025</span>
+            <div>
+              <h3>PhD in Bioengineering and Robotics</h3>
+              <p class="where">IIT and Università di Genova</p>
+              <p>Learning-based dynamic modelling and control of manipulators, alongside robotic handling of fabric for the SoftManBot project. Completed February 2025.</p>
+            </div>
+          </li>
+          <li>
+            <span class="when">2020</span>
+            <div>
+              <h3>Research intern</h3>
+              <p class="where">GVLab, Tokyo University of Agriculture and Technology</p>
+              <p>Master’s thesis on model-based control, compliance control and visual servoing for robotic assembly.</p>
+            </div>
+          </li>
+          <li>
+            <span class="when">2018 to 2020</span>
+            <div>
+              <h3>MSc in Control and Robotics</h3>
+              <p class="where">École Centrale de Nantes</p>
+            </div>
+          </li>
+          <li>
+            <span class="when">2017 to 2018</span>
+            <div>
+              <h3>Project engineer and head of development</h3>
+              <p class="where">Grupo123, Caracas</p>
+              <p>Led development projects, including a virtual reality digital-twin application.</p>
+            </div>
+          </li>
+          <li>
+            <span class="when">2016 to 2018</span>
+            <div>
+              <h3>Professor of classical mechanics</h3>
+              <p class="where">Universidad Central de Venezuela, Caracas</p>
+            </div>
+          </li>
+          <li>
+            <span class="when">2012 to 2016</span>
+            <div>
+              <h3>Mechanical engineering degree</h3>
+              <p class="where">Universidad Central de Venezuela, Caracas</p>
+              <p>Thesis on a parallel kinematic robot for additive manufacturing. Academic tutor in classical mechanics throughout.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ Contact ============ -->
+    <section class="section wrap" id="contact" aria-labelledby="contact-h">
+      <h2 id="contact-h">Contact</h2>
+      <div class="body">
+        <p>I’m happy to hear about research collaborations and industrial projects in robot control, dynamic identification and learning-based modelling.</p>
+        <p class="email"><a href="mailto:marcel.lahoud@iit.it">marcel.lahoud@iit.it</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© <span id="year">2026</span> Marcel Lahoud. Updated November 2026.</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
