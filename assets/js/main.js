@@ -12,8 +12,11 @@
     var j1 = document.getElementById("j1");
     var j2 = document.getElementById("j2");
     var j3 = document.getElementById("j3");
-    var arc = document.getElementById("arc-q1");
-    var arcLabel = document.getElementById("label-q1");
+    var angleEls = [1, 2, 3].map(function (n) {
+      return { arc: document.getElementById("arc-q" + n), label: document.getElementById("label-q" + n) };
+    });
+    var ref2 = document.getElementById("ref-q2");
+    var ref3 = document.getElementById("ref-q3");
     var target = document.getElementById("target");
     var readout = document.getElementById("readout");
 
@@ -45,18 +48,58 @@
       j2.setAttribute("transform", "translate(" + L1 + " 0) rotate(" + (-q[1] * DEG).toFixed(2) + ")");
       j3.setAttribute("transform", "translate(" + L2 + " 0) rotate(" + (-q[2] * DEG).toFixed(2) + ")");
 
-      // q1 arc from the x0 axis
-      var R = 46, a = q[0];
-      var ex = BASE.x + R * Math.cos(a), ey = BASE.y - R * Math.sin(a);
-      var large = Math.abs(a) > Math.PI ? 1 : 0;
-      var sweep = a >= 0 ? 0 : 1;
-      arc.setAttribute("d", "M" + (BASE.x + R) + " " + BASE.y + " A" + R + " " + R + " 0 " + large + " " + sweep + " " + ex.toFixed(1) + " " + ey.toFixed(1));
-      var la = a / 2, LR = R + 16;
-      arcLabel.setAttribute("x", (BASE.x + LR * Math.cos(la) - 6).toFixed(1));
-      arcLabel.setAttribute("y", (BASE.y - LR * Math.sin(la) + 6).toFixed(1));
+      // Forward kinematics (base frame, y up) for the joint positions.
+      var a1 = q[0], a12 = q[0] + q[1];
+      var p2 = { x: L1 * Math.cos(a1), y: L1 * Math.sin(a1) };
+      var p3 = { x: p2.x + L2 * Math.cos(a12), y: p2.y + L2 * Math.sin(a12) };
+
+      // Dashed extension of the previous link: the zero line for q2 and q3.
+      setRef(ref2, p2, a1, 62);
+      setRef(ref3, p3, a12, 44);
+
+      // Each arc runs from its zero line to the next link, stopping just short of it
+      // (gap ≈ half the link's stroke) so the arrowhead stays visible.
+      drawAngle(angleEls[0], { x: 0, y: 0 }, 0, q[0], 46, 8, true); // below x0 is the floor
+      drawAngle(angleEls[1], p2, a1, q[1], 36, 8);
+      drawAngle(angleEls[2], p3, a12, q[2], 27, 6);
 
       readout.textContent = "q₁ " + fmt(q[0]) + "   q₂ " + fmt(q[1]) + "   q₃ " + fmt(q[2]);
     }
+    // Base frame (y up) to SVG coordinates (y down).
+    function sx(p) { return (BASE.x + p.x).toFixed(1); }
+    function sy(p) { return (BASE.y - p.y).toFixed(1); }
+    function polar(c, ang, r) { return { x: c.x + r * Math.cos(ang), y: c.y + r * Math.sin(ang) }; }
+
+    function setRef(el, c, ang, len) {
+      var e = polar(c, ang, len);
+      el.setAttribute("x1", sx(c)); el.setAttribute("y1", sy(c));
+      el.setAttribute("x2", sx(e)); el.setAttribute("y2", sy(e));
+    }
+
+    function drawAngle(els, c, start, sweep, R, gap, labelPastLink) {
+      var trim = gap / R;                       // angle taken off the end of the arc
+      var shown = Math.abs(sweep) > trim + 0.15; // too small to draw cleanly: hide it
+      els.arc.style.display = shown ? "" : "none";
+      els.label.style.display = Math.abs(sweep) > 0.05 ? "" : "none";
+      if (shown) {
+        var dir = sweep >= 0 ? 1 : -1;
+        var end = start + sweep - dir * trim;
+        var s = polar(c, start, R), e = polar(c, end, R);
+        var large = Math.abs(sweep - dir * trim) > Math.PI ? 1 : 0;
+        var flag = dir > 0 ? 0 : 1;              // counter-clockwise on screen for positive angles
+        els.arc.setAttribute("d", "M" + sx(s) + " " + sy(s) + " A" + R + " " + R + " 0 " + large + " " + flag + " " + sx(e) + " " + sy(e));
+      }
+      // Label in the middle of the arc. For small angles there's no room between
+      // the zero line and the link, so put it just outside one of them.
+      var side = sweep >= 0 ? 1 : -1;
+      var labelAng = Math.abs(sweep) > 0.7 ? start + sweep / 2
+        : labelPastLink ? start + sweep + side * 0.42
+        : start - side * 0.38;
+      var l = polar(c, labelAng, R + 14);
+      els.label.setAttribute("x", sx(l));
+      els.label.setAttribute("y", sy(l));
+    }
+
     function fmt(rad) {
       var d = Math.round(rad * DEG);
       return (d < 0 ? "−" + (-d) : String(d)).padStart(4, " ") + "°";
