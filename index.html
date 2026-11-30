@@ -81,7 +81,7 @@
       <figure class="arm">
         <svg id="arm" viewBox="0 50 420 320" role="img" aria-labelledby="arm-title arm-desc">
           <title id="arm-title">Kinematic diagram of a three-joint robot arm</title>
-          <desc id="arm-desc">A planar arm with three revolute joints and a gripper. It follows the pointer using inverse kinematics.</desc>
+          <desc id="arm-desc">A planar arm with three revolute joints and a gripper. The joint angles q1, q2 and q3 are marked at each joint. The arm follows the pointer using inverse kinematics.</desc>
 
           <!-- ground with hatching -->
           <g class="ground">
@@ -90,13 +90,19 @@
           </g>
           <path class="pedestal" d="M114 340 L126 312 L154 312 L166 340 Z"/>
 
-          <!-- base frame and q1 reference -->
+          <defs>
+            <marker id="arrowhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path class="arrowhead" d="M0 1 L9 5 L0 9 Z"/>
+            </marker>
+          </defs>
+
+          <!-- reference lines for each joint angle (drawn under the arm) -->
           <g class="frame" transform="translate(140 310)">
             <line class="ref" x1="0" y1="0" x2="120" y2="0"/>
             <text x="126" y="5">x₀</text>
           </g>
-          <path id="arc-q1" class="arc" d=""/>
-          <text id="label-q1" class="angle-label">q₁</text>
+          <line id="ref-q2" class="ref"/>
+          <line id="ref-q3" class="ref"/>
 
           <!-- IK target -->
           <g id="target" class="target" opacity="0">
@@ -117,6 +123,16 @@
               <circle class="joint" r="8"/>
             </g>
             <circle class="joint" r="9"/>
+          </g>
+
+          <!-- joint angles: q1 from x0, q2 and q3 relative to the previous link -->
+          <g class="angles">
+            <path id="arc-q1" class="arc" marker-end="url(#arrowhead)"/>
+            <path id="arc-q2" class="arc" marker-end="url(#arrowhead)"/>
+            <path id="arc-q3" class="arc" marker-end="url(#arrowhead)"/>
+            <text id="label-q1">q₁</text>
+            <text id="label-q2">q₂</text>
+            <text id="label-q3">q₃</text>
           </g>
         </svg>
         <figcaption>
